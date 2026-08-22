@@ -9,7 +9,7 @@ export default function Dashboard() {
       <section className="hero-banner">
         <div className="hero-banner__text">
           <span className="page-head__eyebrow">Good afternoon, Aiko</span>
-          <h1>Where's the next dotted line on your map?</h1>
+          <h1>Where&apos;s the next dotted line on your map?</h1>
           <p className="muted" style={{ maxWidth: '46ch', marginTop: 10, fontSize: 14 }}>
             Build an itinerary section by section, split the budget as you
             go, and keep it all in one place your travel group can see.

@@ -17,7 +17,7 @@ class DashboardService:
         saved_places_count = await self.saved_city_repo.count_by_user(user_id)
         
         # Get all trips for this user
-        trips = await self.trip_repo.list_by_user(user_id)
+        trips = await self.trip_repo.list_for_user(user_id)
         upcoming_trips = [t for t in trips if t.get("status") != "completed"]
         completed_trips = [t for t in trips if t.get("status") == "completed"]
         

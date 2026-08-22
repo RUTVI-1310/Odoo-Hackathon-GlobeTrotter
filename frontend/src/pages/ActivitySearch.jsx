@@ -35,7 +35,7 @@ export default function ActivitySearch() {
         {results.length === 0 ? (
           <div className="card card--pad empty-state">
             <h3>No matches</h3>
-            <p>Try a broader term, or check the spelling of the place you're after.</p>
+            <p>Try a broader term, or check the spelling of the place you&apos;re after.</p>
           </div>
         ) : results.map((a) => (
           <button key={a.id} className="result-row card">

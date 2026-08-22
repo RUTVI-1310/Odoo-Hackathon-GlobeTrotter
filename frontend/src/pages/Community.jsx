@@ -12,7 +12,7 @@ export default function Community() {
           <div>
             <span className="page-head__eyebrow">Community</span>
             <h1>What other travelers are saying</h1>
-            <p className="page-head__sub">Real notes from people who've planned a trip to the same place.</p>
+            <p className="page-head__sub">Real notes from people who&apos;ve planned a trip to the same place.</p>
           </div>
         </div>
 
@@ -48,7 +48,7 @@ export default function Community() {
           The community section is where every traveler can share what
           actually happened on a trip or activity. Use the search bar,
           group-by, or filter and sort-by options up top to narrow it
-          down to what's relevant to your own plans.
+          down to what&apos;s relevant to your own plans.
         </p>
       </aside>
 

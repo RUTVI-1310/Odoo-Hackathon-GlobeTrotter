@@ -15,7 +15,7 @@ export default function TripListing() {
         <div>
           <span className="page-head__eyebrow">Your trips</span>
           <h1>My Trips</h1>
-          <p className="page-head__sub">Every trip you've planned, grouped by where it stands right now.</p>
+          <p className="page-head__sub">Every trip you&apos;ve planned, grouped by where it stands right now.</p>
         </div>
         <Link to="/app/trips/new" className="btn btn--primary">Plan a trip</Link>
       </div>

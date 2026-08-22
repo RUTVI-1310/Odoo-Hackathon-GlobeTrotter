@@ -1,6 +1,5 @@
 from pydantic import BaseModel, Field
 from typing import Optional, List
-from uuid import UUID
 from datetime import date, datetime
 
 class TripCreateRequest(BaseModel):
@@ -20,7 +19,7 @@ class TripUpdateRequest(BaseModel):
     is_public: Optional[bool] = None
 
 class TripBriefResponse(BaseModel):
-    id: UUID
+    id: int
     name: str
     start_date: date
     end_date: date
@@ -30,7 +29,7 @@ class TripBriefResponse(BaseModel):
 
 class TripDetailResponse(TripBriefResponse):
     description: Optional[str] = None
-    user_id: UUID
+    user_id: int
     share_token: Optional[str] = None
     created_at: datetime
     updated_at: datetime

@@ -3,7 +3,6 @@ from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from psycopg import AsyncConnection
 import jwt
 import logging
-from uuid import UUID
 
 from app.core.config import settings
 from app.core.exceptions import UnauthorizedError, ForbiddenError
@@ -26,7 +25,7 @@ async def get_current_user(
             raise UnauthorizedError("Invalid token format")
             
         user_repo = UserRepository(db)
-        user = await user_repo.get_by_id(UUID(user_id))
+        user = await user_repo.get_by_id(int(user_id))
         
         if not user:
             raise UnauthorizedError("User not found")

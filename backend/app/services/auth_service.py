@@ -14,6 +14,7 @@ class AuthService:
             raise ConflictError("User with this email already exists")
             
         user_data = {
+            "username": data.email,
             "first_name": data.first_name,
             "last_name": data.last_name,
             "email": data.email,

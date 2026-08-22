@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import AuthLayout from '../components/AuthLayout.jsx';
-import { IconUser, IconLock } from '../components/Icons.jsx';
+import { IconUser } from '../components/Icons.jsx';
 
 export default function Login() {
   const navigate = useNavigate();

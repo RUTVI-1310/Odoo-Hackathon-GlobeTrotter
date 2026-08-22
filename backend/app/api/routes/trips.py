@@ -2,7 +2,6 @@ import datetime
 from fastapi import APIRouter, Depends, status, Query
 from psycopg import AsyncConnection
 from typing import Optional
-from uuid import UUID
 
 from app.db.connection import get_db
 from app.dependencies.auth import get_current_user
@@ -20,7 +19,7 @@ async def get_calendar(
     db: AsyncConnection = Depends(get_db)
 ):
     trip_service = TripService(db)
-    trips = await trip_service.list_trips(current_user["id"])
+    trips = await trip_service.list_for_user(current_user["id"])
     
     calendar_events = []
     for trip in trips:
@@ -62,7 +61,7 @@ async def list_trips(
 
 @router.get("/{trip_id}", response_model=TripDetailResponse)
 async def get_trip(
-    trip_id: UUID,
+    trip_id: int,
     current_user: dict = Depends(get_current_user),
     db: AsyncConnection = Depends(get_db)
 ):
@@ -72,7 +71,7 @@ async def get_trip(
 
 @router.patch("/{trip_id}", response_model=TripDetailResponse)
 async def update_trip(
-    trip_id: UUID,
+    trip_id: int,
     data: TripUpdateRequest,
     current_user: dict = Depends(get_current_user),
     db: AsyncConnection = Depends(get_db)
@@ -83,7 +82,7 @@ async def update_trip(
 
 @router.delete("/{trip_id}", status_code=status.HTTP_204_NO_CONTENT)
 async def delete_trip(
-    trip_id: UUID,
+    trip_id: int,
     current_user: dict = Depends(get_current_user),
     db: AsyncConnection = Depends(get_db)
 ):
@@ -92,7 +91,7 @@ async def delete_trip(
 
 @router.get("/{trip_id}/itinerary")
 async def get_trip_itinerary(
-    trip_id: UUID,
+    trip_id: int,
     current_user: dict = Depends(get_current_user),
     db: AsyncConnection = Depends(get_db)
 ):
@@ -101,7 +100,7 @@ async def get_trip_itinerary(
 
 @router.get("/{trip_id}/budget", response_model=TripBudgetResponse)
 async def get_trip_budget(
-    trip_id: UUID,
+    trip_id: int,
     current_user: dict = Depends(get_current_user),
     db: AsyncConnection = Depends(get_db)
 ):

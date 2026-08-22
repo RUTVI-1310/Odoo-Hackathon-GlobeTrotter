@@ -15,7 +15,7 @@ services:
 
     environment:
       APP_ENV: development
-      DATABASE_URL: postgresql://postgres:postgres@host.docker.internal:5432/odoo
+      DATABASE_URL: postgresql://postgres:postgres@database:5432/odoo
 
     command:
       - uv

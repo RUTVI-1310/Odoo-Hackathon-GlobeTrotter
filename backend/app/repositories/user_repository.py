@@ -25,11 +25,12 @@ class UserRepository:
         async with self.db.cursor(row_factory=dict_row) as cur:
             await cur.execute(
                 """
-                INSERT INTO users (first_name, last_name, email, password_hash)
-                VALUES (%s, %s, %s, %s)
+                INSERT INTO users (username, first_name, last_name, email, password_hash)
+                VALUES (%s, %s, %s, %s, %s)
                 RETURNING *
                 """,
                 (
+                    user_data.get("username", user_data["email"]),
                     user_data["first_name"],
                     user_data["last_name"],
                     user_data["email"],

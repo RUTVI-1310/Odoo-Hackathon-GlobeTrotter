@@ -9,4 +9,11 @@ WORKDIR /database
 
 COPY . .
 
+# PostgreSQL executes these files once on first initialization. Keep the
+# migration order explicit so a fresh demo database is self-contained.
+COPY migrations/001_initial_schema.sql /docker-entrypoint-initdb.d/001_initial_schema.sql
+COPY migrations/002_indexes.sql /docker-entrypoint-initdb.d/002_indexes.sql
+COPY migrations/003_seed_reference_data.sql /docker-entrypoint-initdb.d/003_seed_reference_data.sql
+COPY migrations/004_backend_trip_compatibility.sql /docker-entrypoint-initdb.d/004_backend_trip_compatibility.sql
+
 EXPOSE 5432

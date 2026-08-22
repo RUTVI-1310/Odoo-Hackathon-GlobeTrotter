@@ -11,7 +11,7 @@ export default function AuthLayout({ eyebrow, title, subtitle, children }) {
 
                 <div className="auth-side__quote">
                     <p className="auth-side__quote-mark">“</p>
-                    <h2>Every trip starts as a dotted line on someone's map.</h2>
+                    <h2>Every trip starts as a dotted line on someone&apos;s map.</h2>
                     <p className="muted" style={{ color: '#B9CDC5', marginTop: 12 }}>
                         Plan the route, split it into sections, and keep the whole
                         group looking at the same itinerary.

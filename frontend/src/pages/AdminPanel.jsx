@@ -25,7 +25,7 @@ export default function AdminPanel() {
         <div>
           <span className="page-head__eyebrow">Admin</span>
           <h1>Admin Panel</h1>
-          <p className="page-head__sub">Manage users and keep an eye on what's trending across the platform.</p>
+          <p className="page-head__sub">Manage users and keep an eye on what&apos;s trending across the platform.</p>
         </div>
       </div>
 
