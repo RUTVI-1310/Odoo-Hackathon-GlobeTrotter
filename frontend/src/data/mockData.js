@@ -3,17 +3,17 @@
 // from here directly so there's a single place to wire up later.
 
 export const regions = [
-    { id: 'r1', name: 'Kyoto, Japan' },
-    { id: 'r2', name: 'Lisbon, Portugal' },
-    { id: 'r3', name: 'Cusco, Peru' },
-    { id: 'r4', name: 'Cape Town, S. Africa' },
-    { id: 'r5', name: 'Reykjavik, Iceland' },
+    { id: 'r1', name: 'Kyoto, Japan', imgUrl: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=600&q=80' },
+    { id: 'r2', name: 'Lisbon, Portugal', imgUrl: 'https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=600&q=80' },
+    { id: 'r3', name: 'Cusco, Peru', imgUrl: 'https://images.unsplash.com/photo-1587595431973-160d0d94add1?auto=format&fit=crop&w=600&q=80' },
+    { id: 'r4', name: 'Cape Town, S. Africa', imgUrl: 'https://images.unsplash.com/photo-1580060839134-75a5edca2e99?auto=format&fit=crop&w=600&q=80' },
+    { id: 'r5', name: 'Reykjavik, Iceland', imgUrl: 'https://images.unsplash.com/photo-1517411032315-54ef2cb783bb?auto=format&fit=crop&w=600&q=80' },
 ];
 
 export const previousTrips = [
-    { id: 'p1', name: 'Paris Weekend', dates: 'Mar 4 – Mar 8' },
-    { id: 'p2', name: 'Bali Retreat', dates: 'Jan 12 – Jan 22' },
-    { id: 'p3', name: 'Route 66', dates: 'Nov 2 – Nov 14' },
+    { id: 'p1', name: 'Paris Weekend', dates: 'Mar 4 – Mar 8', imgUrl: 'https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=400&q=80' },
+    { id: 'p2', name: 'Bali Retreat', dates: 'Jan 12 – Jan 22', imgUrl: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=400&q=80' },
+    { id: 'p3', name: 'Route 66', dates: 'Nov 2 – Nov 14', imgUrl: 'https://images.unsplash.com/photo-1558981420-c532902e58b4?auto=format&fit=crop&w=400&q=80' },
 ];
 
 export const trips = [
@@ -24,6 +24,7 @@ export const trips = [
         dates: 'Jan 15 – Jan 22, 2024',
         summary: '5 sections planned · Broadway, MoMA, and a Hudson River kayak day.',
         budget: 2100,
+        imgUrl: 'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=600&q=80',
     },
     {
         id: 't2',
@@ -32,6 +33,7 @@ export const trips = [
         dates: 'Apr 3 – Apr 18, 2024',
         summary: '8 sections planned · Tokyo, Kyoto, and a Shinkansen loop.',
         budget: 4200,
+        imgUrl: 'https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=600&q=80',
     },
     {
         id: 't3',
@@ -40,6 +42,7 @@ export const trips = [
         dates: 'Jun 5 – Jun 9, 2024',
         summary: '3 sections planned · Louvre, Montmartre, a day trip to Versailles.',
         budget: 1450,
+        imgUrl: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=600&q=80',
     },
     {
         id: 't4',
@@ -48,6 +51,7 @@ export const trips = [
         dates: 'Nov 4 – Nov 11, 2023',
         summary: '6 sections · a college-friends trip through the Dolomites.',
         budget: 1980,
+        imgUrl: 'https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=600&q=80',
     },
 ];
 
@@ -76,29 +80,29 @@ export const itinerarySections = [
 ];
 
 export const activityOptions = [
-    { id: 'a1', title: 'Fushimi Inari sunrise hike', meta: 'Kyoto · 2.5 hrs · Free' },
-    { id: 'a2', title: 'Arashiyama bamboo grove + river boat', meta: 'Kyoto · Half-day · ¥4,500' },
-    { id: 'a3', title: 'Nishiki Market food crawl', meta: 'Kyoto · 2 hrs · ¥3,000' },
-    { id: 'a4', title: 'Kiyomizu-dera evening light-up', meta: 'Kyoto · 1.5 hrs · ¥400' },
-    { id: 'a5', title: 'Gion district walking tour', meta: 'Kyoto · 2 hrs · ¥2,200' },
-    { id: 'a6', title: 'Tea ceremony workshop', meta: 'Kyoto · 1 hr · ¥3,800' },
+    { id: 'a1', title: 'Fushimi Inari sunrise hike', meta: 'Kyoto · 2.5 hrs · Free', imgUrl: 'https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=400&q=80' },
+    { id: 'a2', title: 'Arashiyama bamboo grove + river boat', meta: 'Kyoto · Half-day · ₹4,500', imgUrl: 'https://images.unsplash.com/photo-1493780474015-ba834fd0ce2f?auto=format&fit=crop&w=400&q=80' },
+    { id: 'a3', title: 'Nishiki Market food crawl', meta: 'Kyoto · 2 hrs · ₹3,000', imgUrl: 'https://images.unsplash.com/photo-1524104928373-c3434de16709?auto=format&fit=crop&w=400&q=80' },
+    { id: 'a4', title: 'Kiyomizu-dera evening light-up', meta: 'Kyoto · 1.5 hrs · ₹400', imgUrl: 'https://images.unsplash.com/photo-1542931287-023b922fa89b?auto=format&fit=crop&w=400&q=80' },
+    { id: 'a5', title: 'Gion district walking tour', meta: 'Kyoto · 2 hrs · ₹2,200', imgUrl: 'https://images.unsplash.com/photo-1578330758410-0255a6d36e2d?auto=format&fit=crop&w=400&q=80' },
+    { id: 'a6', title: 'Tea ceremony workshop', meta: 'Kyoto · 1 hr · ₹3,800', imgUrl: 'https://images.unsplash.com/photo-1558235555-d1ce4999abdf?auto=format&fit=crop&w=400&q=80' },
 ];
 
 export const dayItinerary = [
     {
         day: 'Day 1',
         items: [
-            { activity: 'Fushimi Inari sunrise hike', expense: '¥0' },
-            { activity: 'Breakfast at Vermillion Cafe', expense: '¥1,400' },
-            { activity: 'Check in — Kyoto Ryokan Sakura', expense: '¥18,000' },
+            { activity: 'Fushimi Inari sunrise hike', expense: '₹0' },
+            { activity: 'Breakfast at Vermillion Cafe', expense: '₹1,400' },
+            { activity: 'Check in — Kyoto Ryokan Sakura', expense: '₹18,000' },
         ],
     },
     {
         day: 'Day 2',
         items: [
-            { activity: 'Arashiyama bamboo grove', expense: '¥0' },
-            { activity: 'River boat ride', expense: '¥4,500' },
-            { activity: 'Nishiki Market food crawl', expense: '¥3,000' },
+            { activity: 'Arashiyama bamboo grove', expense: '₹0' },
+            { activity: 'River boat ride', expense: '₹4,500' },
+            { activity: 'Nishiki Market food crawl', expense: '₹3,000' },
         ],
     },
 ];

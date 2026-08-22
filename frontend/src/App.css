@@ -518,8 +518,9 @@
 .auth-side {
   width: 42%;
   min-width: 360px;
-  background: var(--primary-dark);
-  background-image: radial-gradient(circle at 15% 15%, rgba(200, 155, 60, 0.14), transparent 45%);
+  background: linear-gradient(135deg, rgba(18, 59, 53, 0.85), rgba(18, 59, 53, 0.3)), url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1200&q=80');
+  background-size: cover;
+  background-position: center;
   color: #EFE9D8;
   padding: 40px;
   display: flex;

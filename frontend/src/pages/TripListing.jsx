@@ -37,7 +37,7 @@ export default function TripListing() {
                 <div className="stack gap-10">
                   {list.map((t) => (
                     <Link to="/app/trips/itinerary" key={t.id} className="trip-row card">
-                      <div className="trip-row__thumb" />
+                      <div className="trip-row__thumb" style={{ backgroundImage: `url(${t.imgUrl})` }} />
                       <div className="stack" style={{ flex: 1, gap: 4 }}>
                         <div className="row" style={{ gap: 10 }}>
                           <strong style={{ fontSize: 15 }}>{t.name}</strong>
@@ -64,7 +64,7 @@ export default function TripListing() {
         .trip-row:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); }
         .trip-row__thumb {
           width: 56px; height: 56px; border-radius: var(--radius-sm); flex-shrink: 0;
-          background: linear-gradient(135deg, var(--primary-light), var(--sky-tint));
+          background-size: cover; background-position: center; background-color: var(--primary-light);
         }
       `}</style>
     </div>

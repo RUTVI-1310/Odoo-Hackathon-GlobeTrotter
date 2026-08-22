@@ -29,8 +29,7 @@ export default function Dashboard() {
         <div className="section-label">Top regional selections <span className="section-label__count">{regions.length}</span></div>
         <div className="tile-row">
           {regions.map((r) => (
-            <button key={r.id} className="region-tile">
-              <span className="region-tile__mark" aria-hidden>🌍</span>
+            <button key={r.id} className="region-tile" style={{ backgroundImage: `url(${r.imgUrl})` }}>
               <span className="region-tile__name">{r.name}</span>
             </button>
           ))}
@@ -44,7 +43,7 @@ export default function Dashboard() {
         <div className="prev-trip-row">
           {previousTrips.map((t) => (
             <div key={t.id} className="prev-trip-card">
-              <div className="prev-trip-card__thumb" />
+              <div className="prev-trip-card__thumb" style={{ backgroundImage: `url(${t.imgUrl})` }} />
               <div className="stack" style={{ padding: '12px 14px' }}>
                 <strong style={{ fontSize: 13.5 }}>{t.name}</strong>
                 <span className="muted mono" style={{ fontSize: 11.5, marginTop: 3 }}>{t.dates}</span>
@@ -80,20 +79,24 @@ export default function Dashboard() {
         }
         .tile-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
         .region-tile {
-          background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--radius-md);
+          background-color: var(--surface); border: none; border-radius: var(--radius-md);
           padding: 18px 12px; text-align: left; box-shadow: var(--shadow-sm);
           transition: transform 0.15s ease, box-shadow 0.15s ease;
-          display: flex; flex-direction: column; gap: 20px;
+          display: flex; flex-direction: column; justify-content: flex-end; min-height: 120px;
+          background-size: cover; background-position: center; position: relative; overflow: hidden;
+          color: #FFF; text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+        }
+        .region-tile::before {
+          content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 70%); z-index: 1;
         }
         .region-tile:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
-        .region-tile__mark { font-size: 20px; }
-        .region-tile__name { font-size: 12.5px; font-weight: 600; line-height: 1.3; }
+        .region-tile__name { position: relative; z-index: 2; font-size: 13px; font-weight: 600; line-height: 1.3; }
         .prev-trip-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
         .prev-trip-card {
           background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--radius-md);
           overflow: hidden; box-shadow: var(--shadow-sm); text-align: left;
         }
-        .prev-trip-card__thumb { height: 84px; background: linear-gradient(135deg, var(--primary-light), var(--gold-tint)); }
+        .prev-trip-card__thumb { height: 84px; background-size: cover; background-position: center; background-color: var(--primary-light); }
         .prev-trip-card--add {
           display: flex; flex-direction: column; align-items: center; justify-content: center;
           border: 1.4px dashed var(--line); color: var(--ink-soft); min-height: 128px;
