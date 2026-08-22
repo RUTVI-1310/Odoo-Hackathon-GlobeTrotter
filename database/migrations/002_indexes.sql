@@ -14,3 +14,4 @@ CREATE INDEX idx_expenses_category_id ON expenses(category_id);
 CREATE INDEX idx_trip_shares_trip_id ON trip_shares(trip_id);
 
 COMMIT;
+
