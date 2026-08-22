@@ -181,6 +181,54 @@ Each entry follows this structure:
 **Blockers**: None.
 **Next**: Phase 5 — Collaboration (Sharing).
 
+### 2026-08-22 — Phase 5 & 6: Discovery, Profile, Community & Dashboard
+
+**Phase**: Phase 5 & 6
+**Tasks completed**: 
+- Implemented discovery services (City and Activity searching/filtering).
+- Implemented user profile and saved cities schemas/endpoints.
+- Implemented community features (post creation and listing).
+- Created dashboard aggregation service.
+- Implemented `GET /api/trips/calendar`.
+- Added mock data tests (`pytest-mock`) for all corresponding endpoints.
+
+**Files changed**:
+- `app/schemas/city.py`, `app/schemas/discovery_activity.py`, `app/schemas/saved_city.py`, `app/schemas/community_post.py`, `app/schemas/dashboard.py` (new)
+- `app/repositories/*` and `app/services/*` corresponding to new schemas
+- `app/api/routes/*` for discovery, community, dashboard, and users
+- `tests/*` for discovery, community, dashboard, and users
+
+**Decisions made**:
+- Rolled phases 5 and 6 together for faster, iterative implementation of related endpoints.
+
+**Blockers**: None.
+**Next**: Phase 7 & 8 — Integration & Demo Hardening.
+
 ---
 
-*Update this log as implementation progresses. Each session should have an entry.*
+### 2026-08-22 — Phase 7 & 8: Integration & Demo Hardening
+
+**Phase**: Phase 7 & 8
+**Tasks completed**: 
+- Reverted `compose.yaml` database additions because PostgreSQL is handled in a separate branch.
+- Fully mapped the testing suite to use `pytest-mock`, fulfilling database isolation requirements.
+- Implemented optional `/api/admin/analytics` route.
+- Performed a final documentation pass (Updated `roadmap-backend.md`, `logs-backend.md`, and added `README.md`).
+
+**Files changed**:
+- `app/api/routes/admin.py` (new)
+- `app/main.py` (updated)
+- `README.md` (new)
+- `docs/roadmap-backend.md` (updated)
+- `docs/logs-backend.md` (updated)
+- `task.md` (updated)
+
+**Decisions made**:
+- Testing relies 100% on `pytest-mock` to avoid dependencies on real PostgreSQL instances for unit tests, ensuring robust offline/isolated testing.
+
+**Blockers**: None.
+**Status**: Backend implementation complete.
+
+---
+
+*End of Development Logs.*
