@@ -1,0 +1,6 @@
+﻿-- Flyway V1
+
+CREATE TABLE IF NOT EXISTS schema_version_check (
+    id BIGSERIAL PRIMARY KEY,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);

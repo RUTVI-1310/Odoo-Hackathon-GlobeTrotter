@@ -1,0 +1,15 @@
+﻿.env
+.env.*
+!.env.example
+
+*.log
+
+postgres-data/
+pgdata/
+
+*.dump
+*.backup
+
+.vscode/
+.idea/
+.cursor/
