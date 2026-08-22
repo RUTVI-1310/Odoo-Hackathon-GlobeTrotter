@@ -26,7 +26,7 @@ services:
     environment:
       APP_ENV: ${APP_ENV:-development}
       DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@database:5432/${POSTGRES_DB:-odoo}
-      JWT_SECRET: ${JWT_SECRET:-change-me-for-production}
+      JWT_SECRET: ${JWT_SECRET:-change-me-for-production-32-byte-secret}
       JWT_EXPIRY_HOURS: ${JWT_EXPIRY_HOURS:-24}
       CORS_ORIGINS: '["http://localhost:5173"]'
     ports:

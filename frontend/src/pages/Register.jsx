@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import AuthLayout from '../components/AuthLayout.jsx';
 import { IconCamera } from '../components/Icons.jsx';
+import { useAuth } from '../context/AuthContext.jsx';
 
 const initialForm = {
   firstName: '', lastName: '', email: '', phone: '',
@@ -10,15 +11,22 @@ const initialForm = {
 
 export default function Register() {
   const navigate = useNavigate();
+  const { signUp } = useAuth();
   const [form, setForm] = useState(initialForm);
   const [wasValidated, setWasValidated] = useState(false);
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
 
   const update = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // TODO: replace with real registration call
-    navigate('/app');
+    setError(''); setLoading(true);
+    try {
+      await signUp({ first_name: form.firstName, last_name: form.lastName, email: form.email, password });
+      navigate('/app');
+    } catch (err) { setError(err.message); } finally { setLoading(false); }
   };
 
   return (
@@ -70,7 +78,13 @@ export default function Register() {
           <textarea id="info" placeholder="Travel style, dietary needs, anything worth knowing before a trip is planned around you." value={form.info} onChange={update('info')} />
         </div>
 
-        <button type="submit" className="btn btn--primary btn--block">Register</button>
+        <div className="field">
+          <label htmlFor="password">Password</label>
+          <input id="password" type="password" minLength="8" value={password} onChange={(e) => setPassword(e.target.value)} required />
+        </div>
+
+        {error && <p className="error-text">{error}</p>}
+        <button type="submit" className="btn btn--primary btn--block" disabled={loading}>{loading ? 'Creating account…' : 'Register'}</button>
       </form>
 
       <p className="auth-foot">

@@ -1,15 +1,14 @@
 from pydantic import BaseModel
 from typing import List
-from uuid import UUID
 from datetime import datetime
 
 class SavedCityCreate(BaseModel):
-    city_id: UUID
+    city_id: int
 
 class SavedCityResponse(BaseModel):
-    id: UUID
-    user_id: UUID
-    city_id: UUID
+    id: int
+    user_id: int
+    city_id: int
     saved_at: datetime
 
 class SavedCityListResponse(BaseModel):

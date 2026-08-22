@@ -1,10 +1,9 @@
 from pydantic import BaseModel
 from typing import List, Optional, Any, Dict
-from uuid import UUID
 from datetime import datetime
 
 class DashboardTripSummary(BaseModel):
-    id: UUID
+    id: int
     name: str
     start_date: datetime
     end_date: datetime

@@ -1,6 +1,5 @@
 from fastapi import APIRouter, Depends
 from psycopg import AsyncConnection
-from uuid import UUID
 
 from app.db.connection import get_db
 from app.dependencies.auth import get_current_user
@@ -15,4 +14,4 @@ async def get_dashboard(
     db: AsyncConnection = Depends(get_db)
 ):
     dashboard_service = DashboardService(db)
-    return await dashboard_service.get_dashboard_data(UUID(current_user["id"]))
+    return await dashboard_service.get_dashboard_data(int(current_user["id"]))

@@ -1,10 +1,9 @@
 from pydantic import BaseModel, EmailStr
 from typing import Optional
-from uuid import UUID
 from datetime import datetime
 
 class UserBriefResponse(BaseModel):
-    id: UUID
+    id: int
     first_name: str
     last_name: str
     email: EmailStr

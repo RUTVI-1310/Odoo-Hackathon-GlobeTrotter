@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { trips } from '../data/mockData.js';
+import { useEffect, useState } from 'react';
+import { api } from '../lib/api.js';
 import { IconArrowRight, IconMap } from '../components/Icons.jsx';
 
 const groups = [
@@ -9,64 +10,14 @@ const groups = [
 ];
 
 export default function TripListing() {
-  return (
-    <div className="page">
-      <div className="page-head">
-        <div>
-          <span className="page-head__eyebrow">Your trips</span>
-          <h1>My Trips</h1>
-          <p className="page-head__sub">Every trip you&apos;ve planned, grouped by where it stands right now.</p>
-        </div>
-        <Link to="/app/trips/new" className="btn btn--primary">Plan a trip</Link>
-      </div>
-
-      <div className="stack gap-16">
-        {groups.map((g) => {
-          const list = trips.filter((t) => t.status === g.key);
-          return (
-            <section key={g.key}>
-              <div className="section-label">{g.label} <span className="section-label__count">{list.length}</span></div>
-
-              {list.length === 0 ? (
-                <div className="card card--pad empty-state">
-                  <IconMap width={30} height={30} />
-                  <h3>Nothing here yet</h3>
-                  <p>Trips will show up in this group once they match — {g.label.toLowerCase()}.</p>
-                </div>
-              ) : (
-                <div className="stack gap-10">
-                  {list.map((t) => (
-                    <Link to="/app/trips/itinerary" key={t.id} className="trip-row card">
-                      <div className="trip-row__thumb" style={{ backgroundImage: `url(${t.imgUrl})` }} />
-                      <div className="stack" style={{ flex: 1, gap: 4 }}>
-                        <div className="row" style={{ gap: 10 }}>
-                          <strong style={{ fontSize: 15 }}>{t.name}</strong>
-                          <span className={`stamp ${g.stamp}`}>{g.label}</span>
-                        </div>
-                        <span className="muted" style={{ fontSize: 13 }}>{t.summary}</span>
-                        <span className="mono muted" style={{ fontSize: 11.5 }}>{t.dates} · ${t.budget.toLocaleString()} budget</span>
-                      </div>
-                      <IconArrowRight width={16} height={16} style={{ opacity: 0.5, flexShrink: 0 }} />
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </section>
-          );
-        })}
-      </div>
-
-      <style>{`
-        .trip-row {
-          display: flex; align-items: center; gap: 16px; padding: 14px 18px;
-          transition: box-shadow 0.15s ease, transform 0.15s ease;
-        }
-        .trip-row:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); }
-        .trip-row__thumb {
-          width: 56px; height: 56px; border-radius: var(--radius-sm); flex-shrink: 0;
-          background-size: cover; background-position: center; background-color: var(--primary-light);
-        }
-      `}</style>
-    </div>
-  );
+  const [trips, setTrips] = useState([]); const [error, setError] = useState('');
+  useEffect(() => { api.trips().then((data) => setTrips(data.trips)).catch((err) => setError(err.message)); }, []);
+  return <div className="page">
+    <div className="page-head"><div><span className="page-head__eyebrow">Your trips</span><h1>My Trips</h1><p className="page-head__sub">Every trip you&apos;ve planned, grouped by status.</p></div><Link to="/app/trips/new" className="btn btn--primary">Plan a trip</Link></div>
+    {error && <p className="error-text">{error}</p>}
+    <div className="stack gap-16">{groups.map((group) => { const list = trips.filter((trip) => trip.status === group.key); return <section key={group.key}>
+      <div className="section-label">{group.label} <span className="section-label__count">{list.length}</span></div>
+      {list.length === 0 ? <div className="card card--pad empty-state"><IconMap width={30} height={30} /><h3>Nothing here yet</h3></div> : <div className="stack gap-10">{list.map((trip) => <Link to={`/app/trips/itinerary/view?trip=${trip.id}`} key={trip.id} className="trip-row card"><div className="stack" style={{ flex: 1, gap: 4 }}><div className="row" style={{ gap: 10 }}><strong style={{ fontSize: 15 }}>{trip.name}</strong><span className={`stamp ${group.stamp}`}>{group.label}</span></div><span className="muted">{trip.place}</span><span className="mono muted" style={{ fontSize: 11.5 }}>{trip.start_date} · {trip.end_date}</span></div><IconArrowRight width={16} height={16} /></Link>)}</div>}
+    </section>; })}</div>
+  </div>;
 }

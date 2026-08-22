@@ -2,18 +2,24 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import AuthLayout from '../components/AuthLayout.jsx';
 import { IconUser } from '../components/Icons.jsx';
+import { useAuth } from '../context/AuthContext.jsx';
 
 export default function Login() {
   const navigate = useNavigate();
+  const { signIn } = useAuth();
   const [form, setForm] = useState({ username: '', password: '' });
   const [wasValidated, setWasValidated] = useState(false);
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
 
   const update = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // TODO: replace with real auth call
-    navigate('/app');
+    setError(''); setLoading(true);
+    try { await signIn({ email: form.username, password: form.password }); navigate('/app'); }
+    catch (err) { setError(err.message); }
+    finally { setLoading(false); }
   };
 
   return (
@@ -42,7 +48,8 @@ export default function Login() {
           <Link to="#" className="link-btn" style={{ fontSize: 12.5 }}>Forgot password?</Link>
         </div>
 
-        <button type="submit" className="btn btn--primary btn--block">Log in</button>
+        {error && <p className="error-text">{error}</p>}
+        <button type="submit" className="btn btn--primary btn--block" disabled={loading}>{loading ? 'Signing in…' : 'Log in'}</button>
       </form>
 
       <p className="auth-foot">

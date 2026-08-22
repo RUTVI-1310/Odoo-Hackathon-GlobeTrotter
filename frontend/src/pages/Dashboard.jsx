@@ -1,14 +1,19 @@
 import { Link } from 'react-router-dom';
-import { regions, previousTrips } from '../data/mockData.js';
+import { regions } from '../data/mockData.js';
+import { useEffect, useState } from 'react';
+import { api } from '../lib/api.js';
 import { IconPlus, IconCompass } from '../components/Icons.jsx';
 import FlightPath from '../components/FlightPath.jsx';
 
 export default function Dashboard() {
+  const [data, setData] = useState(null);
+  useEffect(() => { api.dashboard().then(setData).catch(() => {}); }, []);
+  const previousTrips = data?.upcoming_trips || [];
   return (
     <div className="page page--wide">
       <section className="hero-banner">
         <div className="hero-banner__text">
-          <span className="page-head__eyebrow">Good afternoon, Aiko</span>
+          <span className="page-head__eyebrow">Good afternoon{data ? `, ${data.upcoming_trips?.[0]?.name || 'traveler'}` : ''}</span>
           <h1>Where&apos;s the next dotted line on your map?</h1>
           <p className="muted" style={{ maxWidth: '46ch', marginTop: 10, fontSize: 14 }}>
             Build an itinerary section by section, split the budget as you
@@ -39,14 +44,14 @@ export default function Dashboard() {
       <FlightPath label="History" />
 
       <section>
-        <div className="section-label">Previous trips <span className="section-label__count">{previousTrips.length}</span></div>
+        <div className="section-label">Upcoming trips <span className="section-label__count">{previousTrips.length}</span></div>
         <div className="prev-trip-row">
           {previousTrips.map((t) => (
             <div key={t.id} className="prev-trip-card">
-              <div className="prev-trip-card__thumb" style={{ backgroundImage: `url(${t.imgUrl})` }} />
+              <div className="prev-trip-card__thumb" />
               <div className="stack" style={{ padding: '12px 14px' }}>
                 <strong style={{ fontSize: 13.5 }}>{t.name}</strong>
-                <span className="muted mono" style={{ fontSize: 11.5, marginTop: 3 }}>{t.dates}</span>
+                <span className="muted mono" style={{ fontSize: 11.5, marginTop: 3 }}>{t.start_date}</span>
               </div>
             </div>
           ))}

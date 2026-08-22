@@ -1,6 +1,5 @@
 from fastapi import APIRouter, Depends, Query, status
 from psycopg import AsyncConnection
-from uuid import UUID
 
 from app.db.connection import get_db
 from app.dependencies.auth import get_current_user
@@ -16,7 +15,7 @@ async def create_post(
     db: AsyncConnection = Depends(get_db)
 ):
     community_service = CommunityService(db)
-    return await community_service.create_post(UUID(current_user["id"]), data.model_dump())
+    return await community_service.create_post(int(current_user["id"]), data.model_dump())
 
 @router.get("/posts", response_model=CommunityPostListResponse)
 async def list_posts(
@@ -31,7 +30,7 @@ async def list_posts(
 
 @router.post("/posts/{post_id}/like", status_code=status.HTTP_200_OK)
 async def like_post(
-    post_id: UUID,
+    post_id: int,
     current_user: dict = Depends(get_current_user),
     db: AsyncConnection = Depends(get_db)
 ):

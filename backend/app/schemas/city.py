@@ -1,9 +1,8 @@
 from pydantic import BaseModel
 from typing import Optional, List
-from uuid import UUID
 
 class CityResponse(BaseModel):
-    id: UUID
+    id: int
     name: str
     country: str
     description: Optional[str] = None

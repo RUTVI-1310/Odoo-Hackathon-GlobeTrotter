@@ -15,5 +15,6 @@ COPY migrations/001_initial_schema.sql /docker-entrypoint-initdb.d/001_initial_s
 COPY migrations/002_indexes.sql /docker-entrypoint-initdb.d/002_indexes.sql
 COPY migrations/003_seed_reference_data.sql /docker-entrypoint-initdb.d/003_seed_reference_data.sql
 COPY migrations/004_backend_trip_compatibility.sql /docker-entrypoint-initdb.d/004_backend_trip_compatibility.sql
+COPY migrations/005_backend_feature_tables.sql /docker-entrypoint-initdb.d/005_backend_feature_tables.sql
 
 EXPOSE 5432

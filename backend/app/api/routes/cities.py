@@ -1,7 +1,6 @@
 from fastapi import APIRouter, Depends, Query
 from psycopg import AsyncConnection
 from typing import Optional
-from uuid import UUID
 
 from app.db.connection import get_db
 from app.dependencies.auth import get_current_user
@@ -30,7 +29,7 @@ async def search_cities(
 
 @router.get("/{city_id}", response_model=CityResponse)
 async def get_city(
-    city_id: UUID,
+    city_id: int,
     current_user: dict = Depends(get_current_user),
     db: AsyncConnection = Depends(get_db)
 ):

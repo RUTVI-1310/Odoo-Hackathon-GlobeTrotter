@@ -1,6 +1,5 @@
 from pydantic import BaseModel, Field
 from typing import Optional
-from uuid import UUID
 from datetime import datetime
 
 class ActivityCreateRequest(BaseModel):
@@ -20,8 +19,8 @@ class ActivityUpdateRequest(BaseModel):
     notes: Optional[str] = None
 
 class ActivityResponse(BaseModel):
-    id: UUID
-    section_id: UUID
+    id: int
+    section_id: int
     name: str
     type: str
     day: int

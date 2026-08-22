@@ -1,6 +1,7 @@
-import { Outlet, useLocation } from 'react-router-dom';
+import { Outlet, useLocation, Navigate } from 'react-router-dom';
 import Sidebar from './Sidebar.jsx';
 import Topbar from './Topbar.jsx';
+import { useAuth } from '../context/AuthContext.jsx';
 
 const topbarConfig = {
     '/app': { placeholder: 'Search trips, places, activities…' },
@@ -16,9 +17,11 @@ const topbarConfig = {
 };
 
 export default function AppLayout() {
+    const { token } = useAuth();
     const { pathname } = useLocation();
     const config = topbarConfig[pathname] ?? { placeholder: 'Search…' };
 
+    if (!token) return <Navigate to="/login" replace />;
     return (
         <div className="app-shell">
             <Sidebar />

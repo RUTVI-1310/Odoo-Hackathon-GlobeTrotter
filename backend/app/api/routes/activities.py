@@ -1,6 +1,5 @@
 from fastapi import APIRouter, Depends, status
 from psycopg import AsyncConnection
-from uuid import UUID
 from typing import List
 
 from app.db.connection import get_db
@@ -13,7 +12,7 @@ activity_router = APIRouter(prefix="/api/activities", tags=["activities"])
 
 @router.post("", response_model=ActivityResponse, status_code=status.HTTP_201_CREATED)
 async def create_activity(
-    section_id: UUID,
+    section_id: int,
     data: ActivityCreateRequest,
     current_user: dict = Depends(get_current_user),
     db: AsyncConnection = Depends(get_db)
@@ -23,7 +22,7 @@ async def create_activity(
 
 @router.get("", response_model=List[ActivityResponse])
 async def list_activities(
-    section_id: UUID,
+    section_id: int,
     current_user: dict = Depends(get_current_user),
     db: AsyncConnection = Depends(get_db)
 ):
@@ -32,7 +31,7 @@ async def list_activities(
 
 @activity_router.get("/{activity_id}", response_model=ActivityResponse)
 async def get_activity(
-    activity_id: UUID,
+    activity_id: int,
     current_user: dict = Depends(get_current_user),
     db: AsyncConnection = Depends(get_db)
 ):
@@ -41,7 +40,7 @@ async def get_activity(
 
 @activity_router.patch("/{activity_id}", response_model=ActivityResponse)
 async def update_activity(
-    activity_id: UUID,
+    activity_id: int,
     data: ActivityUpdateRequest,
     current_user: dict = Depends(get_current_user),
     db: AsyncConnection = Depends(get_db)
@@ -51,7 +50,7 @@ async def update_activity(
 
 @activity_router.delete("/{activity_id}", status_code=status.HTTP_204_NO_CONTENT)
 async def delete_activity(
-    activity_id: UUID,
+    activity_id: int,
     current_user: dict = Depends(get_current_user),
     db: AsyncConnection = Depends(get_db)
 ):

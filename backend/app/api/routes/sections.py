@@ -1,6 +1,5 @@
 from fastapi import APIRouter, Depends, status
 from psycopg import AsyncConnection
-from uuid import UUID
 from typing import List
 
 from app.db.connection import get_db
@@ -13,7 +12,7 @@ section_router = APIRouter(prefix="/api/sections", tags=["sections"])
 
 @router.post("", response_model=SectionResponse, status_code=status.HTTP_201_CREATED)
 async def create_section(
-    trip_id: UUID,
+    trip_id: int,
     data: SectionCreateRequest,
     current_user: dict = Depends(get_current_user),
     db: AsyncConnection = Depends(get_db)
@@ -23,7 +22,7 @@ async def create_section(
 
 @router.get("", response_model=List[SectionResponse])
 async def list_sections(
-    trip_id: UUID,
+    trip_id: int,
     current_user: dict = Depends(get_current_user),
     db: AsyncConnection = Depends(get_db)
 ):
@@ -32,7 +31,7 @@ async def list_sections(
 
 @section_router.get("/{section_id}", response_model=SectionResponse)
 async def get_section(
-    section_id: UUID,
+    section_id: int,
     current_user: dict = Depends(get_current_user),
     db: AsyncConnection = Depends(get_db)
 ):
@@ -41,7 +40,7 @@ async def get_section(
 
 @section_router.patch("/{section_id}", response_model=SectionResponse)
 async def update_section(
-    section_id: UUID,
+    section_id: int,
     data: SectionUpdateRequest,
     current_user: dict = Depends(get_current_user),
     db: AsyncConnection = Depends(get_db)
@@ -51,7 +50,7 @@ async def update_section(
 
 @section_router.delete("/{section_id}", status_code=status.HTTP_204_NO_CONTENT)
 async def delete_section(
-    section_id: UUID,
+    section_id: int,
     current_user: dict = Depends(get_current_user),
     db: AsyncConnection = Depends(get_db)
 ):

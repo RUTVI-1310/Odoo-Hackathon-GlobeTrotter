@@ -1,6 +1,5 @@
 from pydantic import BaseModel, Field
 from typing import Optional
-from uuid import UUID
 from datetime import date, datetime
 
 class SectionCreateRequest(BaseModel):
@@ -20,8 +19,8 @@ class SectionUpdateRequest(BaseModel):
     order: Optional[int] = None
 
 class SectionResponse(BaseModel):
-    id: UUID
-    trip_id: UUID
+    id: int
+    trip_id: int
     title: str
     description: Optional[str] = None
     date_range_start: date

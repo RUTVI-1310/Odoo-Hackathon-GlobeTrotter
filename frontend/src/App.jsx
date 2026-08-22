@@ -15,11 +15,13 @@ import CalendarView from './pages/CalendarView.jsx';
 import AdminPanel from './pages/AdminPanel.jsx';
 
 import './App.css';
+import { AuthProvider } from './context/AuthContext.jsx';
 
 export default function App() {
   return (
     <BrowserRouter>
-      <Routes>
+      <AuthProvider>
+        <Routes>
         <Route path="/" element={<Navigate to="/login" replace />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
@@ -38,7 +40,8 @@ export default function App() {
         </Route>
 
         <Route path="*" element={<Navigate to="/login" replace />} />
-      </Routes>
+        </Routes>
+      </AuthProvider>
     </BrowserRouter>
   );
 }
