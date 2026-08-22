@@ -12,7 +12,7 @@ import app.db.connection as db_conn
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # Startup
-    db_conn.pool = AsyncConnectionPool(conninfo=settings.DATABASE_URL, open=False)
+    db_conn.pool = AsyncConnectionPool(conninfo=settings.DATABASE_URL, min_size=5, max_size=20, timeout=30.0, open=False)
     await db_conn.pool.open()
     yield
     # Shutdown
