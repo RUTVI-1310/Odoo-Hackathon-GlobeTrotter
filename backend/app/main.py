@@ -20,7 +20,7 @@ async def lifespan(app: FastAPI):
         await db_conn.pool.close()
 
 
-from app.api.routes import auth, trips, sections, activities, cities, discovery, users, sharing, community, dashboard
+from app.api.routes import auth, trips, sections, activities, cities, discovery, users, sharing, community, dashboard, admin
 
 app = FastAPI(
     title="GlobeTrotter Backend",
@@ -40,6 +40,7 @@ app.include_router(users.router)
 app.include_router(sharing.router)
 app.include_router(community.router)
 app.include_router(dashboard.router)
+app.include_router(admin.router)
 
 # CORS
 app.add_middleware(
