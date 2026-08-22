@@ -1,3 +1,4 @@
+import datetime
 from fastapi import APIRouter, Depends, status, Query
 from psycopg import AsyncConnection
 from typing import Optional
@@ -10,6 +11,34 @@ from app.schemas.budget import TripBudgetResponse
 from app.services.trip_service import TripService
 
 router = APIRouter(prefix="/api/trips", tags=["trips"])
+
+@router.get("/calendar")
+async def get_calendar(
+    month: int = Query(..., ge=1, le=12),
+    year: int = Query(...),
+    current_user: dict = Depends(get_current_user),
+    db: AsyncConnection = Depends(get_db)
+):
+    trip_service = TripService(db)
+    trips = await trip_service.list_trips(current_user["id"])
+    
+    calendar_events = []
+    for trip in trips:
+        start = trip["start_date"]
+        end = trip["end_date"]
+        
+        # Simple overlap check
+        if (start.month == month and start.year == year) or \
+           (end.month == month and end.year == year) or \
+           (start < datetime.datetime(year, month, 1, tzinfo=datetime.timezone.utc) and end >= datetime.datetime(year, month, 1, tzinfo=datetime.timezone.utc)):
+            calendar_events.append({
+                "trip_id": trip["id"],
+                "name": trip["name"],
+                "start_date": trip["start_date"],
+                "end_date": trip["end_date"]
+            })
+            
+    return {"events": calendar_events}
 
 @router.post("", response_model=TripDetailResponse, status_code=status.HTTP_201_CREATED)
 async def create_trip(
