@@ -18,7 +18,11 @@ class AuthService:
             "first_name": data.first_name,
             "last_name": data.last_name,
             "email": data.email,
-            "password_hash": hash_password(data.password)
+            "password_hash": hash_password(data.password),
+            "phone": data.phone,
+            "city": data.city,
+            "country": data.country,
+            "additional_info": data.additional_info,
         }
         
         user = await self.user_repo.create(user_data)

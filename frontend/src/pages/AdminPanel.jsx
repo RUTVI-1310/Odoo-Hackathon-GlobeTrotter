@@ -1,6 +1,10 @@
 import { useState } from 'react';
-import { adminUsers, popularCities, popularActivities, monthlyTrend } from '../data/mockData.js';
 import { PieChart, TrendLine, BarList } from '../components/MiniCharts.jsx';
+
+const adminUsers = [];
+const popularCities = [];
+const popularActivities = [];
+const monthlyTrend = [];
 
 const TABS = [
   { key: 'users', label: 'Manage Users' },

@@ -3,6 +3,7 @@ import {
     IconGlobe, IconHome, IconMap, IconCompass, IconCalendar,
     IconUsers, IconUser, IconShield, IconLogout, IconSearch,
 } from './Icons.jsx';
+import { useAuth } from '../context/AuthContext.jsx';
 
 const links = [
     { to: '/app', label: 'Home', icon: IconHome, end: true },
@@ -14,6 +15,9 @@ const links = [
 ];
 
 export default function Sidebar() {
+    const { user, signOut } = useAuth();
+    const name = user ? `${user.first_name} ${user.last_name}`.trim() : 'Traveler';
+    const initials = name.split(' ').map((part) => part[0]).join('').slice(0, 2).toUpperCase();
     return (
         <aside className="sidebar">
             <div className="sidebar__brand">
@@ -45,12 +49,12 @@ export default function Sidebar() {
             </nav>
 
             <div className="sidebar__footer">
-                <span className="avatar" style={{ background: 'rgba(200,155,60,0.22)', color: '#F6ECD3' }}>AT</span>
+                <span className="avatar" style={{ background: 'rgba(200,155,60,0.22)', color: '#F6ECD3' }}>{initials}</span>
                 <div className="stack" style={{ flex: 1, minWidth: 0 }}>
-                    <span className="sidebar__footer-name">Aiko Tanaka</span>
+                    <span className="sidebar__footer-name">{name}</span>
                     <span className="sidebar__footer-role">Free plan</span>
                 </div>
-                <NavLink to="/login" title="Log out" style={{ color: '#9FB6AE' }}>
+                <NavLink to="/login" title="Log out" onClick={signOut} style={{ color: '#9FB6AE' }}>
                     <IconLogout width={16} height={16} />
                 </NavLink>
             </div>

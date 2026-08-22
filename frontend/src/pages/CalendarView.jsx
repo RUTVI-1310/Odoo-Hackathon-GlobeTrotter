@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { calendarRanges } from '../data/mockData.js';
+import { useEffect, useMemo, useState } from 'react';
+import { api } from '../lib/api.js';
 import { IconChevronLeft, IconChevronRight } from '../components/Icons.jsx';
 
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -20,12 +20,10 @@ function buildMonthGrid(year, month) {
   return cells;
 }
 
-function tripsForDay(dateKey) {
-  return calendarRanges.filter((r) => dateKey >= r.start && dateKey <= r.end);
-}
-
 export default function CalendarView() {
-  const [cursor, setCursor] = useState(new Date(2024, 0, 1));
+  const [cursor, setCursor] = useState(() => new Date(new Date().getFullYear(), new Date().getMonth(), 1));
+  const [trips, setTrips] = useState([]);
+  useEffect(() => { api.trips().then((result) => setTrips(result.trips)).catch(() => {}); }, []);
   const year = cursor.getFullYear();
   const month = cursor.getMonth();
 
@@ -42,8 +40,8 @@ export default function CalendarView() {
           <p className="page-head__sub">Every planned trip, mapped onto the month it happens.</p>
         </div>
         <div className="row gap-10">
-          {calendarRanges.slice(0, 3).map((r) => (
-            <span key={r.id} className={`legend-dot legend-dot--${r.color}`}>{r.label}</span>
+          {trips.slice(0, 3).map((trip) => (
+            <span key={trip.id} className="legend-dot legend-dot--sky">{trip.name}</span>
           ))}
         </div>
       </div>
@@ -82,13 +80,13 @@ export default function CalendarView() {
           {cells.map((day, idx) => {
             if (!day) return <div key={idx} className="cal-cell cal-cell--empty" />;
             const key = toKey(year, month, day);
-            const dayTrips = tripsForDay(key);
+            const dayTrips = trips.filter((trip) => key >= trip.start_date && key <= trip.end_date);
             return (
               <div key={idx} className="cal-cell">
                 <span className="cal-cell__num">{day}</span>
                 <div className="stack gap-4">
                   {dayTrips.slice(0, 2).map((t) => (
-                    <span key={t.id + key} className={`cal-tag cal-tag--${t.color}`}>{t.label}</span>
+                    <span key={t.id + key} className="cal-tag cal-tag--sky">{t.name}</span>
                   ))}
                   {dayTrips.length > 2 && <span className="cal-tag cal-tag--more">+{dayTrips.length - 2} more</span>}
                 </div>

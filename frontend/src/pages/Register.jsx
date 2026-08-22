@@ -24,7 +24,7 @@ export default function Register() {
     e.preventDefault();
     setError(''); setLoading(true);
     try {
-      await signUp({ first_name: form.firstName, last_name: form.lastName, email: form.email, password });
+      await signUp({ first_name: form.firstName, last_name: form.lastName, email: form.email, password, phone: form.phone || null, city: form.city || null, country: form.country || null, additional_info: form.info || null });
       navigate('/app');
     } catch (err) { setError(err.message); } finally { setLoading(false); }
   };

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { IconSearch, IconFilter, IconSort } from './Icons.jsx';
+import { useAuth } from '../context/AuthContext.jsx';
 
 function Dropdown({ icon: Icon, label, options }) {
     const [open, setOpen] = useState(false);
@@ -22,6 +23,8 @@ function Dropdown({ icon: Icon, label, options }) {
 }
 
 export default function Topbar({ placeholder = 'Search trips, places, activities…', onQueryChange, showFilters = true }) {
+    const { user } = useAuth();
+    const initials = user ? `${user.first_name?.[0] || ''}${user.last_name?.[0] || ''}`.toUpperCase() : '??';
     return (
         <header className="topbar">
             <div className="topbar__search">
@@ -43,7 +46,7 @@ export default function Topbar({ placeholder = 'Search trips, places, activities
             )}
 
             <div className="topbar__actions">
-                <span className="avatar">AT</span>
+                <span className="avatar">{initials}</span>
             </div>
         </header>
     );

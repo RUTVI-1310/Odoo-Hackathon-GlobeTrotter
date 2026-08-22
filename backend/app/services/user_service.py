@@ -18,7 +18,9 @@ class UserService:
         if not user:
             raise NotFoundError("User not found")
         # Remove password hash before returning
-        user.pop("hashed_password", None)
+        user.pop("password_hash", None)
+        user["photo_url"] = user.pop("profile_photo", None)
+        user["phone_number"] = user.pop("phone", None)
         return user
 
     async def save_city(self, user_id: UUID, city_id: UUID) -> Dict[str, Any]:

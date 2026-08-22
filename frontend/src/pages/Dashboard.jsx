@@ -1,19 +1,22 @@
 import { Link } from 'react-router-dom';
-import { regions } from '../data/mockData.js';
 import { useEffect, useState } from 'react';
 import { api } from '../lib/api.js';
+import { useAuth } from '../context/AuthContext.jsx';
 import { IconPlus, IconCompass } from '../components/Icons.jsx';
 import FlightPath from '../components/FlightPath.jsx';
 
 export default function Dashboard() {
   const [data, setData] = useState(null);
+  const [cities, setCities] = useState([]);
+  const { user } = useAuth();
   useEffect(() => { api.dashboard().then(setData).catch(() => {}); }, []);
+  useEffect(() => { api.cities().then((result) => setCities(result.cities.slice(0, 5))).catch(() => {}); }, []);
   const previousTrips = data?.upcoming_trips || [];
   return (
     <div className="page page--wide">
       <section className="hero-banner">
         <div className="hero-banner__text">
-          <span className="page-head__eyebrow">Good afternoon{data ? `, ${data.upcoming_trips?.[0]?.name || 'traveler'}` : ''}</span>
+          <span className="page-head__eyebrow">Good afternoon{user ? `, ${user.first_name}` : ''}</span>
           <h1>Where&apos;s the next dotted line on your map?</h1>
           <p className="muted" style={{ maxWidth: '46ch', marginTop: 10, fontSize: 14 }}>
             Build an itinerary section by section, split the budget as you
@@ -31,11 +34,11 @@ export default function Dashboard() {
       <FlightPath label="Regions" />
 
       <section>
-        <div className="section-label">Top regional selections <span className="section-label__count">{regions.length}</span></div>
+        <div className="section-label">Popular destinations <span className="section-label__count">{cities.length}</span></div>
         <div className="tile-row">
-          {regions.map((r) => (
-            <button key={r.id} className="region-tile" style={{ backgroundImage: `url(${r.imgUrl})` }}>
-              <span className="region-tile__name">{r.name}</span>
+          {cities.map((city) => (
+            <button key={city.id} className="region-tile">
+              <span className="region-tile__name">{city.name}, {city.country}</span>
             </button>
           ))}
         </div>
