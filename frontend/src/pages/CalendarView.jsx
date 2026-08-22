@@ -53,7 +53,22 @@ export default function CalendarView() {
           <button className="btn btn--icon btn--soft" onClick={() => shiftMonth(-1)} aria-label="Previous month">
             <IconChevronLeft width={16} height={16} />
           </button>
-          <h2>{MONTH_NAMES[month]} {year}</h2>
+          <div className="row gap-6" style={{ minWidth: 160, justifyContent: 'center' }}>
+            <select
+              value={month}
+              onChange={(e) => setCursor(new Date(year, parseInt(e.target.value, 10), 1))}
+              className="cal-select"
+            >
+              {MONTH_NAMES.map((m, i) => <option key={m} value={i}>{m}</option>)}
+            </select>
+            <select
+              value={year}
+              onChange={(e) => setCursor(new Date(parseInt(e.target.value, 10), month, 1))}
+              className="cal-select"
+            >
+              {Array.from({ length: 11 }, (_, i) => 2020 + i).map(y => <option key={y} value={y}>{y}</option>)}
+            </select>
+          </div>
           <button className="btn btn--icon btn--soft" onClick={() => shiftMonth(1)} aria-label="Next month">
             <IconChevronRight width={16} height={16} />
           </button>
@@ -86,6 +101,13 @@ export default function CalendarView() {
       <style>{`
         .cal-head { display: flex; align-items: center; justify-content: center; gap: 18px; margin-bottom: 18px; }
         .cal-head h2 { font-size: 18px; min-width: 160px; text-align: center; }
+        .cal-select {
+          font-family: inherit; font-size: 18px; font-weight: 600; color: var(--ink);
+          background: transparent; border: 1px solid transparent; border-radius: 6px;
+          padding: 2px 4px; cursor: pointer; outline: none; appearance: auto;
+        }
+        .cal-select:hover { background: var(--paper-dim); }
+        .cal-select:focus { border-color: var(--primary); }
         .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); }
         .cal-grid--head { border-bottom: 1px solid var(--line-soft); padding-bottom: 8px; margin-bottom: 4px; }
         .cal-weekday { text-align: center; font-size: 11px; font-weight: 700; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.04em; }

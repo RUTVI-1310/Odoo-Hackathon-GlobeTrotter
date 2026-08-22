@@ -9,7 +9,7 @@ const topbarConfig = {
     '/app/trips/itinerary': { showFilters: false, placeholder: 'Search a destination…' },
     '/app/trips/itinerary/view': { showFilters: false, placeholder: 'Search this itinerary…' },
     '/app/search': { showFilters: false, placeholder: 'Search a destination or activity…' },
-    '/app/calendar': { showFilters: false, placeholder: 'Jump to a trip…' },
+    '/app/calendar': { placeholder: 'Jump to a trip…' },
     '/app/community': { placeholder: 'Search the community…' },
     '/app/profile': { showFilters: false, placeholder: 'Search your saved trips…' },
     '/app/admin': { placeholder: 'Search users, cities, activities…' },
