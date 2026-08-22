@@ -2,13 +2,15 @@ from fastapi import Depends
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from psycopg import AsyncConnection
 import jwt
+import logging
 from uuid import UUID
 
 from app.core.config import settings
-from app.core.exceptions import UnauthorizedError
+from app.core.exceptions import UnauthorizedError, ForbiddenError
 from app.db.connection import get_db
 from app.repositories.user_repository import UserRepository
 
+logger = logging.getLogger(__name__)
 security = HTTPBearer()
 
 async def get_current_user(
@@ -35,5 +37,11 @@ async def get_current_user(
         raise UnauthorizedError("Token expired")
     except jwt.InvalidTokenError:
         raise UnauthorizedError("Invalid token")
-    except Exception:
+    except Exception as e:
+        logger.error(f"Auth validation failed: {e}")
         raise UnauthorizedError("Could not validate credentials")
+
+async def get_current_admin_user(current_user: dict = Depends(get_current_user)) -> dict:
+    if not current_user.get("is_admin", False):
+        raise ForbiddenError("Admin privileges required")
+    return current_user
