@@ -37,7 +37,7 @@ export default function Dashboard() {
         <div className="section-label">Popular destinations <span className="section-label__count">{cities.length}</span></div>
         <div className="tile-row">
           {cities.map((city) => (
-            <button key={city.id} className="region-tile">
+            <button key={city.id} className="region-tile" style={{ backgroundImage: city.image_url ? `url(${city.image_url})` : undefined }}>
               <span className="region-tile__name">{city.name}, {city.country}</span>
             </button>
           ))}
