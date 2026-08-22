@@ -10,11 +10,15 @@ requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.141.1",
     "httpx>=0.28.1",
-    "psycopg[binary]>=3.3.4",
+    "passlib[bcrypt]>=1.7.4",
+    "psycopg[binary,pool]>=3.3.4",
     "pydantic>=2.13.4",
     "pydantic-settings>=2.15.0",
+    "pyjwt>=2.8.0",
+    "python-multipart>=0.0.9",
     "sqlalchemy>=2.0.52",
     "uvicorn[standard]>=0.52.4",
+    "email-validator>=2.2.0",
 ]
 
 [project.scripts]
@@ -28,6 +32,7 @@ build-backend = "uv_build"
 dev = [
     "pytest>=9.1.1",
     "pytest-asyncio>=1.4.0",
+    "pytest-mock>=3.14.0",
     "ruff>=0.16.4",
 ]
 
