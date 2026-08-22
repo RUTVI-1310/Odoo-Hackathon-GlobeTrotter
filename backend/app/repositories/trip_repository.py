@@ -80,3 +80,61 @@ class TripRepository:
                 "SELECT * FROM trips WHERE share_token = %s", (token,)
             )
             return await cur.fetchone()
+
+    async def get_aggregated_budget(self, trip_id: UUID) -> List[Dict[str, Any]]:
+        async with self.db.cursor(row_factory=dict_row) as cur:
+            await cur.execute(
+                """
+                SELECT 
+                    s.id as section_id,
+                    s.title as section_title,
+                    COALESCE(s.budget, 0) as allocated_budget,
+                    COALESCE(SUM(a.expense), 0) as actual_cost,
+                    COALESCE(SUM(a.expense) FILTER (WHERE a.type = 'transport'), 0) as transport,
+                    COALESCE(SUM(a.expense) FILTER (WHERE a.type = 'stay'), 0) as stay,
+                    COALESCE(SUM(a.expense) FILTER (WHERE a.type = 'activities'), 0) as activities,
+                    COALESCE(SUM(a.expense) FILTER (WHERE a.type = 'meals'), 0) as meals,
+                    COALESCE(SUM(a.expense) FILTER (WHERE a.type NOT IN ('transport', 'stay', 'activities', 'meals')), 0) as other
+                FROM itinerary_sections s
+                LEFT JOIN itinerary_activities a ON a.section_id = s.id
+                WHERE s.trip_id = %s
+                GROUP BY s.id, s.title, s.budget, s."order", s.date_range_start
+                ORDER BY s."order" ASC, s.date_range_start ASC
+                """,
+                (trip_id,)
+            )
+            return await cur.fetchall()
+
+    async def get_aggregated_itinerary(self, trip_id: UUID) -> List[Dict[str, Any]]:
+        async with self.db.cursor(row_factory=dict_row) as cur:
+            await cur.execute(
+                """
+                SELECT 
+                    s.*,
+                    COALESCE(
+                        (
+                            SELECT jsonb_agg(
+                                jsonb_build_object(
+                                    'day', a.day,
+                                    'activities', a.activities
+                                )
+                            )
+                            FROM (
+                                SELECT 
+                                    ia.day,
+                                    jsonb_agg(to_jsonb(ia.*) ORDER BY ia.created_at ASC) as activities
+                                FROM itinerary_activities ia
+                                WHERE ia.section_id = s.id
+                                GROUP BY ia.day
+                                ORDER BY ia.day ASC
+                            ) a
+                        ),
+                        '[]'::jsonb
+                    ) as days
+                FROM itinerary_sections s
+                WHERE s.trip_id = %s
+                ORDER BY s."order" ASC, s.date_range_start ASC
+                """,
+                (trip_id,)
+            )
+            return await cur.fetchall()

@@ -88,31 +88,21 @@ class TripService:
 
     async def get_itinerary(self, user_id: UUID, trip_id: UUID) -> Dict[str, Any]:
         trip = await self.get_detail(user_id, trip_id)
-        sections = await self.section_repo.list_for_trip(trip_id)
-        activities = await self.activity_repo.list_for_trip(trip_id)
+        sections = await self.trip_repo.get_aggregated_itinerary(trip_id)
         
         itinerary = []
         for section in sections:
-            section_activities = [a for a in activities if a["section_id"] == section["id"]]
-            
-            days = {}
-            for activity in section_activities:
-                day = activity["day"]
-                if day not in days:
-                    days[day] = []
-                days[day].append(activity)
-                
+            days = section.pop("days", [])
             itinerary.append({
                 "section": section,
-                "days": [{"day": day, "activities": acts} for day, acts in sorted(days.items())]
+                "days": days
             })
             
         return {"trip": trip, "itinerary": itinerary}
 
     async def get_budget(self, user_id: UUID, trip_id: UUID) -> TripBudgetResponse:
         trip = await self.get_detail(user_id, trip_id)
-        sections = await self.section_repo.list_for_trip(trip_id)
-        activities = await self.activity_repo.list_for_trip(trip_id)
+        section_aggregations = await self.trip_repo.get_aggregated_budget(trip_id)
         
         total_allocated = 0.0
         total_cost = 0.0
@@ -120,32 +110,29 @@ class TripService:
         
         section_summaries = []
         
-        for section in sections:
-            allocated = float(section.get("budget") or 0.0)
+        for section in section_aggregations:
+            allocated = float(section.get("allocated_budget") or 0.0)
+            actual_cost = float(section.get("actual_cost") or 0.0)
+            
             total_allocated += allocated
+            total_cost += actual_cost
             
-            section_activities = [a for a in activities if a["section_id"] == section["id"]]
-            section_cost = 0.0
-            section_breakdown = {"transport": 0.0, "stay": 0.0, "activities": 0.0, "meals": 0.0, "other": 0.0}
+            section_breakdown = {
+                "transport": float(section.get("transport") or 0.0),
+                "stay": float(section.get("stay") or 0.0),
+                "activities": float(section.get("activities") or 0.0),
+                "meals": float(section.get("meals") or 0.0),
+                "other": float(section.get("other") or 0.0)
+            }
             
-            for act in section_activities:
-                expense = float(act.get("expense") or 0.0)
-                section_cost += expense
-                total_cost += expense
-                
-                act_type = act["type"]
-                if act_type in section_breakdown:
-                    section_breakdown[act_type] += expense
-                    trip_breakdown[act_type] += expense
-                else:
-                    section_breakdown["other"] += expense
-                    trip_breakdown["other"] += expense
+            for k, v in section_breakdown.items():
+                trip_breakdown[k] += v
                     
             section_summaries.append(SectionBudgetSummary(
-                section_id=str(section["id"]),
-                section_title=section["title"],
+                section_id=str(section["section_id"]),
+                section_title=section["section_title"],
                 allocated_budget=allocated,
-                actual_cost=section_cost,
+                actual_cost=actual_cost,
                 breakdown=BudgetBreakdown(**section_breakdown)
             ))
             
