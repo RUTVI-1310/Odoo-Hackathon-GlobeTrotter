@@ -44,22 +44,31 @@ export default function AdminPanel() {
       <div className="admin-layout">
         <div className="card card--pad">
           {tab === 'users' && (
-            <table className="admin-table">
-              <thead>
-                <tr><th>Name</th><th>Email</th><th>Trips</th><th>Status</th><th /></tr>
-              </thead>
-              <tbody>
-                {adminUsers.map((u) => (
-                  <tr key={u.id}>
-                    <td><strong>{u.name}</strong></td>
-                    <td className="muted">{u.email}</td>
-                    <td className="mono">{u.trips}</td>
-                    <td><span className={`stamp ${u.status === 'Active' ? 'stamp--completed' : 'stamp--draft'}`}>{u.status}</span></td>
-                    <td><button className="btn btn--soft btn--sm">View trips</button></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            <div className="stack gap-20">
+              <div>
+                <div className="section-label">User Status Distribution</div>
+                <PieChart data={[
+                  { name: 'Active Users', value: adminUsers.filter(u => u.status === 'Active').length },
+                  { name: 'Suspended Users', value: adminUsers.filter(u => u.status === 'Suspended').length }
+                ]} size={120} />
+              </div>
+              <table className="admin-table">
+                <thead>
+                  <tr><th>Name</th><th>Email</th><th>Trips</th><th>Status</th><th /></tr>
+                </thead>
+                <tbody>
+                  {adminUsers.map((u) => (
+                    <tr key={u.id}>
+                      <td><strong>{u.name}</strong></td>
+                      <td className="muted">{u.email}</td>
+                      <td className="mono">{u.trips}</td>
+                      <td><span className={`stamp ${u.status === 'Active' ? 'stamp--completed' : 'stamp--draft'}`}>{u.status}</span></td>
+                      <td><button className="btn btn--soft btn--sm">View trips</button></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           )}
 
           {tab === 'cities' && (

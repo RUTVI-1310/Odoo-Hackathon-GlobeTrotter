@@ -6,7 +6,7 @@ import {
 
 const links = [
     { to: '/app', label: 'Home', icon: IconHome, end: true },
-    { to: '/app/trips', label: 'My Trips', icon: IconMap },
+    { to: '/app/trips', label: 'My Trips', icon: IconMap, end: true },
     { to: '/app/trips/new', label: 'Plan a Trip', icon: IconCompass },
     { to: '/app/search', label: 'Discover', icon: IconSearch },
     { to: '/app/calendar', label: 'Calendar', icon: IconCalendar },
