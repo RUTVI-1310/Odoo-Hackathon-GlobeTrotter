@@ -1,0 +1,24 @@
+﻿services:
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: odoo-hackathon-frontend
+
+    ports:
+      - "5173:5173"
+
+    volumes:
+      - .:/app
+      - /app/node_modules
+
+    environment:
+      NODE_ENV: development
+
+    command:
+      - pnpm
+      - dev
+      - --host
+      - 0.0.0.0

@@ -1,0 +1,154 @@
+/* ===================================================================
+   GlobalTrotter — Design tokens
+   Palette: deep pine/teal (brand) + compass gold + stamp coral, on warm paper.
+   Type: Fraunces (display, journal/postcard character) + Inter (UI) + IBM Plex Mono (data)
+   Signature motif: the dashed flight-path — a curved route line with a
+   waypoint dot, echoed in dividers, empty states, and the auth screens.
+   =================================================================== */
+
+:root {
+  /* color */
+  --ink: #142622;
+  --ink-soft: #3F5750;
+  --paper: #F2F0E6;
+  --paper-dim: #E9E5D6;
+  --surface: #FFFFFF;
+  --line: #DCD6C4;
+  --line-soft: #EAE6D8;
+
+  --primary: #1E5F56;
+  --primary-dark: #123B35;
+  --primary-light: #DCEAE6;
+  --primary-tint: #EAF3F1;
+
+  --gold: #C89B3C;
+  --gold-tint: #F6ECD3;
+  --coral: #D8583D;
+  --coral-tint: #FBE7E0;
+  --sky: #3E7CA6;
+  --sky-tint: #E3EEF5;
+
+  --success: #3D7A4E;
+  --success-tint: #E4F0E6;
+
+  /* type */
+  --font-display: 'Fraunces', 'Georgia', serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', 'SFMono-Regular', monospace;
+
+  /* layout */
+  --sidebar-w: 232px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --shadow-sm: 0 1px 2px rgba(20, 38, 34, 0.06), 0 1px 1px rgba(20, 38, 34, 0.04);
+  --shadow-md: 0 8px 24px rgba(20, 38, 34, 0.08), 0 2px 6px rgba(20, 38, 34, 0.05);
+  --shadow-lg: 0 20px 48px rgba(20, 38, 34, 0.14), 0 4px 12px rgba(20, 38, 34, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  color: var(--ink);
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+::selection {
+  background: var(--gold-tint);
+  color: var(--primary-dark);
+}
+
+:focus-visible {
+  outline: 2px solid var(--sky);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* scrollbar, webkit only, subtle */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 8px;
+  border: 2px solid var(--paper);
+}
